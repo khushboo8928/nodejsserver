@@ -1,0 +1,9 @@
+{
+  "name": "hello-devops",
+  "version": "1.0.0",
+  "description": "My First DevOps Project",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  }
+}
