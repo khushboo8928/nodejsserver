@@ -1,49 +1,68 @@
-const http = require("http");
+const express = require('express');
+const employeeRoutes = require('./routes/employeeRoutes');
+require('dotenv').config();
 
-const PORT = 3000;
+const db = require('./config/db');
 
-const server = http.createServer((req, res) => {
+const app = express();
 
-    res.writeHead(200, {
-        "Content-Type": "text/html"
-    });
+app.use(express.json());
+app.use('/api', employeeRoutes);
 
-    res.end(`
-<!DOCTYPE html>
-<html>
-<head>
-<title>My First DevOps Project</title>
-<style>
-body{
-    font-family:Arial;
-    background:#f2f2f2;
-    text-align:center;
-    margin-top:100px;
-}
-h1{
-    color:green;
-}
-</style>
-</head>
+app.get('/', (req, res) => {
 
-<body>
+    res.send(`
+    <html>
 
-<h1>🚀 Hello DevOps!</h1>
+    <head>
 
-<h2>Welcome Khushboo!</h2>
+        <title>Employee Management System</title>
 
-<p>This is your first Node.js application.</p>
+        <style>
 
-<p>Next we'll deploy this application using Docker, Azure DevOps and Kubernetes.</p>
+            body{
 
-</body>
+                font-family:Arial;
 
-</html>
-`);
+                background:#f4f4f4;
+
+                text-align:center;
+
+                margin-top:100px;
+
+            }
+
+            h1{
+
+                color:green;
+
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <h1>🚀 Employee Management System</h1>
+
+        <h2>Welcome Khushboo!</h2>
+
+        <p>Node.js + Express + MySQL</p>
+
+        <p>Application Connected Successfully</p>
+
+    </body>
+
+    </html>
+    `);
+
 });
 
-server.listen(PORT, () => {
+const PORT = process.env.PORT || 3000;
 
-console.log(`Server running on Port ${PORT}`);
+app.listen(PORT, () => {
+
+    console.log(`Server Running on Port ${PORT}`);
 
 });
