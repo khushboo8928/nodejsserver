@@ -27,6 +27,10 @@ jobs:
         run: |
           npm start &
           sleep 10
+ 
+      - name: Check Employee API
+        run: |
+          curl http://localhost:3000/api/employees
 
       - name: Build Docker Image
         run: docker build -t hello-devops .
